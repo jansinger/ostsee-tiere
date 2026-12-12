@@ -107,7 +107,7 @@
 		"@sveltejs/kit": "^3.4.1",
 		"@sveltejs/load-config": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
-		"@tailwindcss/vite": "^4.3.4",
+		"@tailwindcss/vite": "^4.3.5",
 		"@types/html-to-text": "^9.0.4",
 		"@types/node": "^25.9.9",
 		"@types/nodemailer": "^8.0.2",
