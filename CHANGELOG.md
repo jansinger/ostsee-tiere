@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.31.2](https://github.com/jansinger/ostsee-tiere/compare/v2.31.1...v2.31.2) (2026-12-12)
+
+
+### Dependencies
+
+* **deps:** bump @iconify/json from 2.2.550 to 2.2.562 ([#1042](https://github.com/jansinger/ostsee-tiere/issues/1042)) ([98df9e4](https://github.com/jansinger/ostsee-tiere/commit/98df9e404d833c432d700ccb35b55bfd3a644381))
+* **deps:** bump @tailwindcss/vite from 4.3.4 to 4.3.5 ([#1041](https://github.com/jansinger/ostsee-tiere/issues/1041)) ([b2d9968](https://github.com/jansinger/ostsee-tiere/commit/b2d9968ad4e39286f2d3549f367a5d2dcb0ff678))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([#1046](https://github.com/jansinger/ostsee-tiere/issues/1046)) ([1038944](https://github.com/jansinger/ostsee-tiere/commit/1038944c4a6ecf6216dd0888f86d48c3100c2ae2))
+* **deps:** bump github/codeql-action ([#1038](https://github.com/jansinger/ostsee-tiere/issues/1038)) ([8a1bbf4](https://github.com/jansinger/ostsee-tiere/commit/8a1bbf44e85f0ef5fb2d0919e74979b53d933c86))
+* **deps:** bump the dev-tooling group across 1 directory with 11 updates ([#1044](https://github.com/jansinger/ostsee-tiere/issues/1044)) ([583ec18](https://github.com/jansinger/ostsee-tiere/commit/583ec185c4dcf7d0fe0f65adfcd974572a676b71))
+* **deps:** bump the legacy-inbox-dependencies group ([#1045](https://github.com/jansinger/ostsee-tiere/issues/1045)) ([2838bc3](https://github.com/jansinger/ostsee-tiere/commit/2838bc3d5d0a1edae7f6652d3b49f2ba108ce1ba))
+* **deps:** bump the production-dependencies group across 1 directory with 6 updates ([#1043](https://github.com/jansinger/ostsee-tiere/issues/1043)) ([74ab18e](https://github.com/jansinger/ostsee-tiere/commit/74ab18eeef59f98da56b494c8b5d46a74c2192f1))
+* **deps:** bump the svelte-framework group with 5 updates ([#1040](https://github.com/jansinger/ostsee-tiere/issues/1040)) ([66d94af](https://github.com/jansinger/ostsee-tiere/commit/66d94af42a49c6916f35d7dbacc2d3569014ce42))
+
 ## [2.31.1](https://github.com/jansinger/ostsee-tiere/compare/v2.31.0...v2.31.1) (2026-11-25)
 
 
