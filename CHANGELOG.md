@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.31.3](https://github.com/jansinger/ostsee-tiere/compare/v2.31.2...v2.31.3) (2026-12-17)
+
+
+### Dependencies
+
+* **deps:** bump @iconify/json from 2.2.562 to 2.2.568 ([#1052](https://github.com/jansinger/ostsee-tiere/issues/1052)) ([4603a0d](https://github.com/jansinger/ostsee-tiere/commit/4603a0dd6310406fa514fc17a684e13aa5deab0f))
+* **deps:** bump daisyui from 5.8.1 to 5.8.3 ([#1053](https://github.com/jansinger/ostsee-tiere/issues/1053)) ([7f9b6a7](https://github.com/jansinger/ostsee-tiere/commit/7f9b6a72b126ddaabd030b7db6f57c5fad7fec4b))
+* **deps:** bump github/codeql-action ([#1048](https://github.com/jansinger/ostsee-tiere/issues/1048)) ([d97d043](https://github.com/jansinger/ostsee-tiere/commit/d97d043c13155266750d4dca7beb99cd8edc9f86))
+* **deps:** bump the dev-tooling group with 11 updates ([#1050](https://github.com/jansinger/ostsee-tiere/issues/1050)) ([fb7194f](https://github.com/jansinger/ostsee-tiere/commit/fb7194f00fef91d9684b9fd4c5e9fb6bf8c754da))
+* **deps:** bump the production-dependencies group with 4 updates ([#1049](https://github.com/jansinger/ostsee-tiere/issues/1049)) ([3b66abf](https://github.com/jansinger/ostsee-tiere/commit/3b66abf5310607df9cbefed078bfa30b1e960993))
+* **deps:** bump the svelte-framework group across 1 directory with 6 updates ([#1055](https://github.com/jansinger/ostsee-tiere/issues/1055)) ([db86b38](https://github.com/jansinger/ostsee-tiere/commit/db86b3864c76e0e242677f156aa8e3a5422b0877))
+
 ## [2.31.2](https://github.com/jansinger/ostsee-tiere/compare/v2.31.1...v2.31.2) (2026-12-12)
 
 
