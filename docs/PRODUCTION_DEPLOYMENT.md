@@ -4,8 +4,8 @@ Schnellanleitung für das Deployment von Ostsee-Tiere in einer Produktionsumgebu
 
 > **Hinweis:** Diese Anleitung ist für erfahrene Administratoren gedacht, die Docker und Linux-Server verwalten. Für detaillierte Hintergrundinformationen siehe [DOCKER_DEPLOYMENT.md](./DOCKER_DEPLOYMENT.md).
 
-> **Stand:** Version 2.5.5. Basis: Node.js 24 (Alpine), PostgreSQL 18 mit
-> PostGIS 3.6, Vite 8 mit Rolldown-Engine. Welcher Image-Tag wohin gehört, steht
+> **Stand:** Version 2.5.5. Basis: Node.js 26 (Alpine), PostgreSQL 19 mit
+> PostGIS 3.7, Vite 8 mit Rolldown-Engine. Welcher Image-Tag wohin gehört, steht
 > in [RELEASE_PIPELINE.md](./RELEASE_PIPELINE.md).
 
 ---

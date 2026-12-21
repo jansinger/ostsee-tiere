@@ -14,9 +14,9 @@
 # ============================================
 # Stage 1: Dependencies
 # ============================================
-# Floating Node.js 24 Alpine tag — tracks latest patch release.
+# Floating Node.js 26 Alpine tag — tracks latest patch release.
 # Review periodically: https://nodejs.org/en/download/
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 
 WORKDIR /app
 
@@ -36,7 +36,7 @@ RUN npm ci --include=dev
 # ============================================
 # Stage 2: Builder
 # ============================================
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -63,7 +63,7 @@ RUN npm prune --omit=dev
 # ============================================
 # Stage 3: Runtime
 # ============================================
-FROM node:24-alpine AS runtime
+FROM node:26-alpine AS runtime
 
 # Build-Args aus .github/workflows/docker-publish.yml (dort schon gesetzt, hier
 # bisher ungenutzt — ohne ARG-Deklaration verwirft Docker sie stillschweigend).
@@ -81,8 +81,13 @@ LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${VCS_REF}"
 LABEL org.opencontainers.image.created="${BUILD_DATE}"
 
-# Install runtime dependencies
-RUN apk add --no-cache \
+# Install runtime dependencies. `apk upgrade` first: the node base image lags
+# behind Alpine's security fixes (busybox 1.38.0-r9 with CVE-2026-124747 while
+# r12 was already published), and `apk add` never touches packages that are
+# already installed. Without it, a fix reaches the image only when the upstream
+# node image is rebuilt.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
     dumb-init \
     curl \
     tzdata \

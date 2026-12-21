@@ -72,7 +72,7 @@ docker compose -f docker-compose.production.yml up -d
 
 ### Voraussetzungen
 
-- Node.js 20.19+, 22.12+ oder 24+ (LTS-Versionen empfohlen, Docker verwendet Node.js 24)
+- Node.js 20.19+, 22.12+ oder 24+ (LTS-Versionen empfohlen, Docker verwendet Node.js 26)
 - Docker und Docker Compose (für die Datenbank)
 
 ### Setup

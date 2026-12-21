@@ -169,8 +169,11 @@ services:
   # PostgreSQL with PostGIS
   # ============================================
   db:
-    # PostgreSQL with PostGIS - override via POSTGRES_IMAGE_TAG if needed
-    image: postgis/postgis:${POSTGRES_IMAGE_TAG:-18-3.6}
+    # PostgreSQL with PostGIS - override via POSTGRES_IMAGE_TAG if needed.
+    # Existing PostgreSQL 18 volume: pin POSTGRES_IMAGE_TAG=18-3.6 until the data
+    # is migrated; PostgreSQL 19 refuses to start on it.
+    # See docs/DOCKER_DEPLOYMENT.md -> PostgreSQL Major Upgrade
+    image: postgis/postgis:${POSTGRES_IMAGE_TAG:-19-3.7}
     container_name: ostsee-tiere-db
     restart: unless-stopped
     # SECURITY: Only expose to localhost, not publicly!
@@ -183,11 +186,21 @@ services:
       POSTGRES_PASSWORD: ${PGPASSWORD}
       POSTGRES_DB: ostsee
       POSTGRES_INITDB_ARGS: '-E UTF8 --locale=en_US.UTF-8'
-      # Performance tuning (optional overrides)
-      POSTGRES_SHARED_BUFFERS: ${POSTGRES_SHARED_BUFFERS:-256MB}
-      POSTGRES_EFFECTIVE_CACHE_SIZE: ${POSTGRES_EFFECTIVE_CACHE_SIZE:-1GB}
-      POSTGRES_MAINTENANCE_WORK_MEM: ${POSTGRES_MAINTENANCE_WORK_MEM:-64MB}
-      POSTGRES_WORK_MEM: ${POSTGRES_WORK_MEM:-16MB}
+
+    # Performance tuning (optional overrides in .env). Passed as server flags:
+    # the postgres image does not read POSTGRES_SHARED_BUFFERS & co. from the
+    # environment — set there, they were silently ignored (shared_buffers stayed
+    # at the built-in 128MB).
+    command:
+      - postgres
+      - -c
+      - shared_buffers=${POSTGRES_SHARED_BUFFERS:-256MB}
+      - -c
+      - effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-4GB}
+      - -c
+      - maintenance_work_mem=${POSTGRES_MAINTENANCE_WORK_MEM:-64MB}
+      - -c
+      - work_mem=${POSTGRES_WORK_MEM:-16MB}
 
     volumes:
       # Persistent database storage (aligned with development compose configuration)
