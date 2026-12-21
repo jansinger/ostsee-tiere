@@ -101,7 +101,7 @@
 		"@iconify/json": "^2.2.568",
 		"@inlang/paraglide-js": "^2.29.3",
 		"@playwright/test": "^1.66.0",
-		"@scalar/sveltekit": "^0.3.40",
+		"@scalar/sveltekit": "^0.3.50",
 		"@sveltejs/adapter-node": "^6.0.7",
 		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^3.5.3",
