@@ -38,7 +38,7 @@ This comprehensive guide covers deploying the Ostsee-Tiere marine animal sightin
 
 - Debian 12 / Ubuntu 22.04+ Server
 - Docker 24+ installed (`curl -fsSL https://get.docker.com | sh`)
-- PostgreSQL 18 with PostGIS installed (see [PostGIS Installation](#postgis-installation))
+- PostgreSQL 19 with PostGIS installed (see [PostGIS Installation](#postgis-installation))
 - Domain with DNS pointing to server (optional, for SSL)
 
 ### Step-by-Step Installation
@@ -50,7 +50,7 @@ cd /opt/ostsee-tiere
 
 # 2. Install PostgreSQL with PostGIS (if not already installed)
 sudo apt update
-sudo apt install -y postgresql-18 postgresql-18-postgis-3 postgresql-18-postgis-3-scripts
+sudo apt install -y postgresql-19 postgresql-19-postgis-3 postgresql-19-postgis-3-scripts
 
 # 3. Create database and user
 sudo -u postgres psql << 'EOF'
@@ -348,9 +348,9 @@ PostgreSQL with PostGIS must be installed natively on your server.
 sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
 curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/postgresql.gpg
 
-# Install PostgreSQL 18 with PostGIS
+# Install PostgreSQL 19 with PostGIS
 sudo apt update
-sudo apt install -y postgresql-18 postgresql-18-postgis-3 postgresql-18-postgis-3-scripts
+sudo apt install -y postgresql-19 postgresql-19-postgis-3 postgresql-19-postgis-3-scripts
 
 # Verify installation
 sudo -u postgres psql -c "SELECT version();"
@@ -363,12 +363,12 @@ sudo -u postgres psql -c "SELECT PostGIS_Version();"
 # Install PostgreSQL repository
 sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 
-# Install PostgreSQL 18 with PostGIS
-sudo dnf install -y postgresql18-server postgresql18-contrib postgis35_18
+# Install PostgreSQL 19 with PostGIS
+sudo dnf install -y postgresql19-server postgresql19-contrib postgis37_19
 
 # Initialize and start
-sudo /usr/pgsql-18/bin/postgresql-18-setup initdb
-sudo systemctl enable --now postgresql-18
+sudo /usr/pgsql-19/bin/postgresql-19-setup initdb
+sudo systemctl enable --now postgresql-19
 ```
 
 ### Database Setup
@@ -460,7 +460,7 @@ ss -tlnp | grep 5432
 
 ```bash
 # Test with a temporary container
-docker run --rm postgres:18 \
+docker run --rm postgres:19 \
   psql "postgresql://ostsee_app:YOUR_PASSWORD@172.17.0.1:5432/ostsee" \
   -c "SELECT 1 AS test;"
 ```
@@ -886,7 +886,7 @@ For production deployments, we **strongly recommend using an external PostgreSQL
 
 **Requirements:**
 
-- PostgreSQL 16+ (PostgreSQL 18 recommended)
+- PostgreSQL 16+ (PostgreSQL 19 recommended)
 - PostGIS 3.6+ extension installed
 - Minimum 2 GB RAM dedicated to PostgreSQL
 
@@ -936,7 +936,8 @@ DATABASE_POSTGRES_URL=postgresql://ostsee_app:your-secure-password@db.example.co
 
 ### Alternative: Included PostgreSQL (Development/Testing)
 
-The `docker-compose.production.yml` includes PostgreSQL 18 with PostGIS 3.6 for development and testing purposes.
+The `docker-compose.production.yml` includes PostgreSQL 19 with PostGIS 3.7 for development and testing purposes.
+An existing PostgreSQL 18 volume has to be migrated first, see [PostgreSQL Major Upgrade](#postgresql-major-upgrade-18--19).
 
 > **Note:** For production use, we recommend an external database (see above).
 
@@ -1261,6 +1262,59 @@ gunzip -c ostsee-backup-20250116_020000.sql.gz | \
 docker compose -f docker-compose.production.yml start app
 ```
 
+### PostgreSQL Major Upgrade (18 → 19)
+
+Applies to stacks that run the **bundled** `db` container. With an external or
+native PostgreSQL the image tag is irrelevant; upgrade that server on its own.
+
+Switching the image tag does not convert existing data. On a volume that holds a
+PostgreSQL 18 cluster, the PostgreSQL 19 image refuses to start and restarts in a
+loop (`there appears to be PostgreSQL data in: /var/lib/postgresql/18/docker`).
+Nothing is lost: with `POSTGRES_IMAGE_TAG=18-3.6` in `.env` the old database
+starts again.
+
+PostGIS 3.7 no longer contains `postgis_tiger_geocoder` (a US address geocoder the
+app does not use). The older `postgis/postgis` images created it in every database,
+so it must be left out of the dump — otherwise `pg_restore` stops with
+`extension "postgis_tiger_geocoder" is not available`.
+
+```bash
+alias dc='docker compose -f docker-compose.production.yml'
+
+# 1. Set POSTGRES_IMAGE_TAG=18-3.6 in .env, then stop the app and dump the database
+dc up -d --wait db && dc stop app
+dc exec db pg_dump -U postgres -d ostsee -Fc \
+  --exclude-extension=postgis_tiger_geocoder \
+  --exclude-schema=tiger --exclude-schema=tiger_data \
+  -f /backups/pre-pg19.dump
+
+# 2. Verify the dump and copy it off the Docker volume
+dc exec db pg_restore -l /backups/pre-pg19.dump
+dc cp db:/backups/pre-pg19.dump .
+
+# 3. Move the old cluster aside (kept for rollback, not deleted)
+dc stop db
+dc run --rm --no-deps --entrypoint mv db \
+  /var/lib/postgresql/18/docker /var/lib/postgresql/18/docker-old
+
+# 4. Remove POSTGRES_IMAGE_TAG from .env, start PostgreSQL 19 and restore
+dc up -d --wait db
+dc exec db pg_restore -U postgres -d ostsee --clean --if-exists --exit-on-error \
+  /backups/pre-pg19.dump
+dc exec db vacuumdb -U postgres -d ostsee --analyze-only
+
+# 5. Start the app and check /health
+dc up -d --wait
+```
+
+**Rollback:** stop the stack, move `18/docker-old` back to `18/docker` the same way
+as in step 3, and set `POSTGRES_IMAGE_TAG=18-3.6`. Reports received after the
+switch exist only in the PostgreSQL 19 cluster.
+
+**Development database** (`docker-compose.yml`, port 5433): if the data is
+disposable, `docker compose down -v` followed by `docker compose up -d` and
+`npm run db:migrate` is enough. `down -v` deletes the volume irrevocably.
+
 ### Volume Backup
 
 Uploads live in the named volume `uploads`, not in a host directory — a
@@ -1281,7 +1335,7 @@ docker run --rm \
 For the database prefer `pg_dump` (see above) over archiving `pgdata`: a file
 copy of a running PostgreSQL data directory is not guaranteed to be consistent.
 Note that the volume mounts at `/var/lib/postgresql` (not `/var/lib/postgresql/data`)
-because PostgreSQL 18 uses a version-specific subdirectory.
+because PostgreSQL 18+ uses a version-specific subdirectory.
 
 ---
 
@@ -1537,7 +1591,7 @@ sudo systemctl status postgresql
 ss -tlnp | grep 5432
 
 # Test connection from Docker container
-docker run --rm postgres:18 \
+docker run --rm postgres:19 \
   psql "postgresql://ostsee_app:PASSWORD@172.17.0.1:5432/ostsee" -c "SELECT 1;"
 
 # Check pg_hba.conf has Docker network

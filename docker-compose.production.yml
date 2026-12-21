@@ -169,8 +169,11 @@ services:
   # PostgreSQL with PostGIS
   # ============================================
   db:
-    # PostgreSQL with PostGIS - override via POSTGRES_IMAGE_TAG if needed
-    image: postgis/postgis:${POSTGRES_IMAGE_TAG:-18-3.6}
+    # PostgreSQL with PostGIS - override via POSTGRES_IMAGE_TAG if needed.
+    # Existing PostgreSQL 18 volume: pin POSTGRES_IMAGE_TAG=18-3.6 until the data
+    # is migrated; PostgreSQL 19 refuses to start on it.
+    # See docs/DOCKER_DEPLOYMENT.md -> PostgreSQL Major Upgrade
+    image: postgis/postgis:${POSTGRES_IMAGE_TAG:-19-3.7}
     container_name: ostsee-tiere-db
     restart: unless-stopped
     # SECURITY: Only expose to localhost, not publicly!

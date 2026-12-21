@@ -354,7 +354,7 @@ schnellste Weg zurück auf grün wäre das Aufweichen der Regel gewesen.
 
 Der DOM-Scan deckt `/`, `/map`, `/about` sowie `/admin`, `/admin/statistics`,
 `/admin/docs` und `/admin/settings` ab — **alle sieben auch in CI**. Der
-`e2e`-Job in `ci.yml` fährt dafür einen `postgis/postgis:18-3.6`-Service (dasselbe
+`e2e`-Job in `ci.yml` fährt dafür einen `postgis/postgis:19-3.7`-Service (dasselbe
 Image wie `docker-compose.yml`; PostGIS ist nötig, weil `sichtungen.location` eine
 `geometry(point)`-Spalte ist), wendet die committeten Migrationen an und legt über
 `npm run db:seed:e2e` 60 Sichtungen an.

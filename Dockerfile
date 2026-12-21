@@ -14,9 +14,9 @@
 # ============================================
 # Stage 1: Dependencies
 # ============================================
-# Floating Node.js 24 Alpine tag — tracks latest patch release.
+# Floating Node.js 26 Alpine tag — tracks latest patch release.
 # Review periodically: https://nodejs.org/en/download/
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 
 WORKDIR /app
 
@@ -36,7 +36,7 @@ RUN npm ci --include=dev
 # ============================================
 # Stage 2: Builder
 # ============================================
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -63,7 +63,7 @@ RUN npm prune --omit=dev
 # ============================================
 # Stage 3: Runtime
 # ============================================
-FROM node:24-alpine AS runtime
+FROM node:26-alpine AS runtime
 
 # Build-Args aus .github/workflows/docker-publish.yml (dort schon gesetzt, hier
 # bisher ungenutzt — ohne ARG-Deklaration verwirft Docker sie stillschweigend).

@@ -20,7 +20,7 @@
  * Deshalb wird die kompilierte SQL hier tatsächlich **ausgeführt**: Die von
  * `PgDialect.sqlToQuery()` erzeugte Bedingung (Postgres-Parameter `$1, $2, …`)
  * wird 1:1 (nur `$n` → `?n`) gegen eine In-Memory-`node:sqlite`-Datenbank
- * (Node-Bordmittel seit 22.5, in CI durchgängig Node 24, siehe `ci.yml`)
+ * (Node-Bordmittel seit 22.5, in CI durchgängig Node 26, siehe `ci.yml`)
  * gestellt und für jede Zeile eines Kreuzprodukts ausgewertet. Das ist eine
  * echte SQL-Engine mit derselben dreiwertigen NULL-Logik wie Postgres — kein
  * Nachbau der Fachregel in einer dritten Sprache.

@@ -19,7 +19,7 @@
  *   bei Fehlern wird vollständig zurückgerollt und der Container startet nicht.
  *
  * Ausführung: `node scripts/docker-migrate.ts` (Node ≥ 22.18 — natives Type
- * Stripping; im Runtime-Image läuft Node 24).
+ * Stripping; im Runtime-Image läuft Node 26).
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

@@ -140,7 +140,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: "npm"
 
       - name: Install dependencies
@@ -178,7 +178,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: "npm"
 
       - name: Setup environment
@@ -283,7 +283,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: "npm"
 
       - name: Install dependencies
@@ -329,7 +329,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: "npm"
 
       - name: Setup environment
@@ -364,7 +364,7 @@ jobs:
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-node24-${{ steps.playwright-version.outputs.version }}
+          key: playwright-${{ runner.os }}-node26-${{ steps.playwright-version.outputs.version }}
 
       - name: Install Playwright Browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
@@ -419,7 +419,7 @@ jobs:
     # smoke-Shard, weil die DB-Verbindungen in Timeouts liefen.
     services:
       postgres:
-        image: postgis/postgis:18-3.6
+        image: postgis/postgis:19-3.7
         env:
           POSTGRES_USER: ci
           POSTGRES_PASSWORD: ci
@@ -446,7 +446,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: "npm"
 
       # `.env` liest der Dev-Server (über Vite) und liest der Testprozess
@@ -550,7 +550,7 @@ jobs:
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-node24-${{ steps.playwright-version.outputs.version }}
+          key: playwright-${{ runner.os }}-node26-${{ steps.playwright-version.outputs.version }}
 
       - name: Install Playwright Browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
@@ -596,7 +596,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: "npm"
 
       - name: Install dependencies
@@ -606,12 +606,12 @@ jobs:
         run: |
           echo "Checking for copyleft licenses (GPL/AGPL)..."
 
-          # license-checker has a bug with Node 24 where it crashes on some packages
+          # license-checker has a bug with recent Node versions where it crashes on some packages
           # We use error suppression and validate what we can
           LICENSE_OUTPUT=$(npx license-checker --summary 2>&1 || echo "LICENSE_CHECK_FAILED")
 
           if echo "$LICENSE_OUTPUT" | grep -q "LICENSE_CHECK_FAILED"; then
-            echo "⚠️ License checker encountered an error (known Node 24 compatibility issue)"
+            echo "⚠️ License checker encountered an error (known Node compatibility issue)"
             echo "Falling back to package.json license validation..."
 
             # Basic check: ensure our package and key deps have valid licenses
@@ -633,13 +633,13 @@ jobs:
         run: |
           echo "Running license audit..."
 
-          # license-checker has known issues with Node 24
+          # license-checker has known issues with recent Node versions
           # We attempt the check but don't fail on tool errors
           npm run license:audit 2>&1 || {
             EXIT_CODE=$?
             # Check if it's a tool crash vs actual license issue
             if npm run license:audit 2>&1 | grep -q "TypeError"; then
-              echo "⚠️ License checker tool error (Node 24 compatibility issue)"
+              echo "⚠️ License checker tool error (Node compatibility issue)"
               echo "Skipping detailed license audit - SBOM will still be generated"
             else
               echo "License audit found issues"
