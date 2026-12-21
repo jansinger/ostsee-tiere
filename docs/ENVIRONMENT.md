@@ -355,7 +355,10 @@ DATABASE_URL=postgresql://user:pass@other:5432/ostsee   # ignored here
 **Type**: `string`
 **Required**: No
 **Default**: `256MB`
-**Description**: PostgreSQL shared_buffers setting (Docker Compose only).
+**Description**: PostgreSQL `shared_buffers` for the bundled `db` container in
+`docker-compose.production.yml`, passed as `-c shared_buffers=…`. Takes effect after
+the container restarts. Before 2026-12 Compose put it into the container environment,
+where the postgres image never read it.
 
 **Recommended Values**:
 
@@ -369,10 +372,22 @@ DATABASE_URL=postgresql://user:pass@other:5432/ostsee   # ignored here
 
 **Type**: `string`
 **Required**: No
-**Default**: `1GB`
-**Description**: PostgreSQL effective_cache_size setting.
+**Default**: `4GB` (PostgreSQL's own default; until 2026-12 documented as `1GB`, but never applied)
+**Description**: PostgreSQL `effective_cache_size` for the bundled `db` container, passed
+as `-c` flag like `POSTGRES_SHARED_BUFFERS`. A planner estimate, not an allocation.
 
 **Rule of Thumb**: 50-75% of total RAM
+
+---
+
+### `POSTGRES_MAINTENANCE_WORK_MEM` / `POSTGRES_WORK_MEM`
+
+**Type**: `string`
+**Required**: No
+**Default**: `64MB` / `16MB`
+**Description**: `maintenance_work_mem` and `work_mem` for the bundled `db` container,
+passed as `-c` flags. `work_mem` applies per sort or hash step, so one query can use it
+several times.
 
 ---
 

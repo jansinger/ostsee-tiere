@@ -953,11 +953,13 @@ docker logs ostsee-tiere-db
 
 **Performance Tuning:**
 
-Edit `.env` to adjust PostgreSQL settings:
+Edit `.env` to adjust PostgreSQL settings. Compose passes them to the server as
+`-c` flags; the postgres image itself ignores these variables. Check the effect
+with `docker exec ostsee-tiere-db psql -U postgres -c 'SHOW shared_buffers'`.
 
 ```bash
 POSTGRES_SHARED_BUFFERS=256MB
-POSTGRES_EFFECTIVE_CACHE_SIZE=1GB
+POSTGRES_EFFECTIVE_CACHE_SIZE=4GB
 POSTGRES_MAINTENANCE_WORK_MEM=64MB
 POSTGRES_WORK_MEM=16MB
 ```
