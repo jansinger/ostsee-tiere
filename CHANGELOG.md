@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.31.4](https://github.com/jansinger/ostsee-tiere/compare/v2.31.3...v2.31.4) (2026-12-21)
+
+
+### Dependencies
+
+* **deps:** bump @scalar/sveltekit from 0.3.40 to 0.3.50 ([#1060](https://github.com/jansinger/ostsee-tiere/issues/1060)) ([8c66831](https://github.com/jansinger/ostsee-tiere/commit/8c66831c324653039e68787c820ae710bed44ac9))
+* **deps:** bump github/codeql-action ([#1056](https://github.com/jansinger/ostsee-tiere/issues/1056)) ([d10091c](https://github.com/jansinger/ostsee-tiere/commit/d10091ca097286acf262456e7b32c7fcba87da3a))
+* **deps:** bump globals from 17.11.0 to 17.15.0 ([#1061](https://github.com/jansinger/ostsee-tiere/issues/1061)) ([8a04d74](https://github.com/jansinger/ostsee-tiere/commit/8a04d7438dfa1c7668bbc896e3cacc368b685ba6))
+* **deps:** bump the dev-tooling group across 1 directory with 6 updates ([#1058](https://github.com/jansinger/ostsee-tiere/issues/1058)) ([498ea3d](https://github.com/jansinger/ostsee-tiere/commit/498ea3d9f7b23ac9f2020659c424ec16577907e1))
+* **deps:** bump the production-dependencies group with 3 updates ([#1057](https://github.com/jansinger/ostsee-tiere/issues/1057)) ([6f7edfa](https://github.com/jansinger/ostsee-tiere/commit/6f7edfa8cbcf727ea525bf30020efaa49ff46245))
+* **deps:** bump the svelte-framework group with 2 updates ([#1059](https://github.com/jansinger/ostsee-tiere/issues/1059)) ([dc1a475](https://github.com/jansinger/ostsee-tiere/commit/dc1a475a2c49f5f9fbd3ea9d99d427c587ce56b2))
+* **deps:** postgresql 19, node 26 and a patched runtime image ([#1062](https://github.com/jansinger/ostsee-tiere/issues/1062)) ([bdbfd3f](https://github.com/jansinger/ostsee-tiere/commit/bdbfd3f2a72c7cac3263f7ab6bfb278b1bf7a053))
+
 ## [2.31.3](https://github.com/jansinger/ostsee-tiere/compare/v2.31.2...v2.31.3) (2026-12-17)
 
 
