@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.31.5](https://github.com/jansinger/ostsee-tiere/compare/v2.31.4...v2.31.5) (2026-12-24)
+
+
+### Dependencies
+
+* **deps:** bump axios from 1.20.0 to 1.23.0 ([#1065](https://github.com/jansinger/ostsee-tiere/issues/1065)) ([7632319](https://github.com/jansinger/ostsee-tiere/commit/76323192f01d92f0a18c6b4e2f274cd1f5db9e76))
+* **deps:** bump postcss-selector-parser from 7.1.7 to 7.2.1 ([#1064](https://github.com/jansinger/ostsee-tiere/issues/1064)) ([c88b792](https://github.com/jansinger/ostsee-tiere/commit/c88b792e4761449b5fe22fc908fff9ea0dfd9a80))
+
 ## [2.31.4](https://github.com/jansinger/ostsee-tiere/compare/v2.31.3...v2.31.4) (2026-12-21)
 
 
